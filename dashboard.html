@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFlow Dashboard | Gestión de Inventario</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-container">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="dashboard-logo">
+                <div class="logo-mini">
+                    <i class="fas fa-boxes-stacked"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">Stock<span class="logo-accent">Flow</span></span>
+                    <span class="logo-subtitle">Dashboard</span>
+                </div>
+            </div>
+            
+            <nav class="dashboard-nav">
+                <button class="nav-item active" data-section="overview">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Resumen</span>
+                </button>
+                <button class="nav-item" data-section="products">
+                    <i class="fas fa-box"></i>
+                    <span>Productos</span>
+                </button>
+                <button class="nav-item" data-section="categories">
+                    <i class="fas fa-tags"></i>
+                    <span>Categorías</span>
+                </button>
+                <button class="nav-item" data-section="suppliers">
+                    <i class="fas fa-truck"></i>
+                    <span>Proveedores</span>
+                </button>
+                <button class="nav-item" data-section="reports">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reportes</span>
+                </button>
+            </nav>
+            
+            <div class="user-menu">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">Usuario</div>
+                        <div class="user-role" id="userRole">Administrador</div>
+                    </div>
+                </div>
+                <button class="logout-button" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Salir</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Sección: Resumen -->
+        <section id="section-overview" class="content-section active-section">
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Resumen del Inventario</span>
+                </h2>
+                <div class="date-range">
+                    <span id="currentDate">Hoy, 3 de Julio 2026</span>
+                </div>
+            </div>
+            
+            <!-- Estadísticas -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                            <i class="fas fa-boxes" style="color: white;"></i>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12%</span>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="totalProducts">1,247</div>
+                    <div class="stat-label">Productos Totales</div>
+                    <div class="stat-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                        <div class="progress-label">75% en stock</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                            <i class="fas fa-dollar-sign" style="color: white;"></i>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>8%</span>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="totalValue">$124,850</div>
+                    <div class="stat-label">Valor Total</div>
+                    <div class="stat-detail">Promedio: $100.12 por producto</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                            <i class="fas fa-exclamation-triangle" style="color: white;"></i>
+                        </div>
+                        <div class="stat-trend trend-down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>5%</span>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="lowStock">24</div>
+                    <div class="stat-label">Stock Bajo</div>
+                    <div class="stat-detail">Necesita reabastecimiento</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                            <i class="fas fa-times-circle" style="color: white;"></i>
+                        </div>
+                        <div class="stat-trend trend-down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>15%</span>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="outOfStock">8</div>
+                    <div class="stat-label">Agotados</div>
+                    <div class="stat-detail">Requieren atención inmediata</div>
+                </div>
+            </div>
+            
+            <!-- Movimientos Recientes -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2>
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Movimientos Recientes</span>
+                    </h2>
+                    <button class="action-button" onclick="showForm('movement-form')">
+                        <i class="fas fa-plus"></i>
+                        <span>Nuevo Movimiento</span>
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Producto</th>
+                                <th>Tipo</th>
+                                <th>Cantidad</th>
+                                <th>Fecha</th>
+                                <th>Usuario</th>
+                                <th>Notas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentMovements">
+                            <tr>
+                                <td>#MOV-001</td>
+                                <td>Laptop Dell XPS 13</td>
+                                <td><span class="status-badge status-in-stock">Entrada</span></td>
+                                <td>10 unidades</td>
+                                <td>02/07/2026 14:30</td>
+                                <td>Juan Pérez</td>
+                                <td>Compra nueva</td>
+                            </tr>
+                            <tr>
+                                <td>#MOV-002</td>
+                                <td>Mouse Logitech MX</td>
+                                <td><span class="status-badge status-out-of-stock">Salida</span></td>
+                                <td>25 unidades</td>
+                                <td>02/07/2026 11:15</td>
+                                <td>María García</td>
+                                <td>Venta a cliente</td>
+                            </tr>
+                            <tr>
+                                <td>#MOV-003</td>
+                                <td>Teclado Mecánico</td>
+                                <td><span class="status-badge status-in-stock">Entrada</span></td>
+                                <td>15 unidades</td>
+                                <td>01/07/2026 16:45</td>
+                                <td>Carlos López</td>
+                                <td>Reabastecimiento</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Productos -->
+        <section id="section-products" class="content-section">
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-box"></i>
+                    <span>Gestión de Productos</span>
+                </h2>
+                <div class="header-actions">
+                    <button class="action-button secondary" onclick="exportProducts()">
+                        <i class="fas fa-file-export"></i>
+                        <span>Exportar</span>
+                    </button>
+                    <button class="action-button" onclick="showForm('product-form')">
+                        <i class="fas fa-plus"></i>
+                        <span>Nuevo Producto</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filtros -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <input type="text" class="filter-input" placeholder="Buscar producto..." id="productSearch">
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="">Todas las categorías</option>
+                        <option value="electronics">Electrónicos</option>
+                        <option value="office">Oficina</option>
+                        <option value="furniture">Mobiliario</option>
+                    </select>
+                    <select class="filter-select" id="statusFilter">
+                        <option value="">Todos los estados</option>
+                        <option value="in-stock">En stock</option>
+                        <option value="low-stock">Stock bajo</option>
+                        <option value="out-of-stock">Agotado</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Tabla de Productos -->
+            <div class="table-container">
+                <table class="data-table" id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Stock</th>
+                            <th>Precio</th>
+                            <th>Valor Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsList">
+                        <tr>
+                            <td>#PROD-001</td>
+                            <td>
+                                <div class="product-info">
+                                    <div class="product-name">Laptop Dell XPS 13</div>
+                                    <div class="product-sku">SKU: DEL-XPS13-2026</div>
+                                </div>
+                            </td>
+                            <td>Electrónicos</td>
+                            <td>
+                                <div class="stock-info">
+                                    <div class="stock-amount">45 unidades</div>
+                                    <div class="stock-min">Mín: 10</div>
+                                </div>
+                            </td>
+                            <td>$1,299.99</td>
+                            <td>$58,499.55</td>
+                            <td><span class="status-badge status-in-stock">En stock</span></td>
+                            <td>
+                                <div class="action-cell">
+                                    <button class="table-action" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="table-action" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="table-action danger" title="Eliminar">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- Más productos se cargarán dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Paginación -->
+            <div class="pagination">
+                <button class="pagination-button" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <span class="pagination-info">Página 1 de 5</span>
+                <button class="pagination-button">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Sección: Categorías -->
+        <section id="section-categories" class="content-section">
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-tags"></i>
+                    <span>Categorías de Productos</span>
+                </h2>
+                <button class="action-button" onclick="showForm('category-form')">
+                    <i class="fas fa-plus"></i>
+                    <span>Nueva Categoría</span>
+                </button>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="category-stats">
+                            <div class="category-count">245 productos</div>
+                            <div class="category-value">$85,420</div>
+                        </div>
+                    </div>
+                    <div class="category-name">Electrónicos</div>
+                    <div class="category-description">Computadoras, teléfonos, accesorios</div>
+                    <div class="category-actions">
+                        <button class="table-action">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="table-action">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- Más categorías -->
+            </div>
+        </section>
+
+        <!-- Sección: Proveedores -->
+        <section id="section-suppliers" class="content-section">
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-truck"></i>
+                    <span>Proveedores</span>
+                </h2>
+                <button class="action-button" onclick="showForm('supplier-form')">
+                    <i class="fas fa-plus"></i>
+                    <span>Nuevo Proveedor</span>
+                </button>
+            </div>
+            <!-- Contenido de proveedores -->
+        </section>
+
+        <!-- Sección: Reportes -->
+        <section id="section-reports" class="content-section">
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reportes y Análisis</span>
+                </h2>
+            </div>
+            <!-- Contenido de reportes -->
+        </section>
+    </main>
+
+    <!-- Formularios Modales -->
+    <div class="form-modal" id="product-form">
+        <div class="form-content">
+            <div class="form-header">
+                <h3>
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Nuevo Producto</span>
+                </h3>
+                <button class="close-modal" onclick="hideForm('product-form')">&times;</button>
+            </div>
+            <form id="newProductForm" class="form-body">
+                <div class="form-group-grid">
+                    <div class="form-group">
+                        <label for="productName">
+                            <i class="fas fa-box"></i>
+                            <span>Nombre del Producto *</span>
+                        </label>
+                        <input type="text" id="productName" placeholder="Ej: Laptop Dell XPS 13" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productSKU">
+                            <i class="fas fa-barcode"></i>
+                            <span>SKU / Código *</span>
+                        </label>
+                        <input type="text" id="productSKU" placeholder="Ej: DEL-XPS13-2026" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productCategory">
+                            <i class="fas fa-tags"></i>
+                            <span>Categoría *</span>
+                        </label>
+                        <select id="productCategory" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="electronics">Electrónicos</option>
+                            <option value="office">Oficina</option>
+                            <option value="furniture">Mobiliario</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productSupplier">
+                            <i class="fas fa-truck"></i>
+                            <span>Proveedor</span>
+                        </label>
+                        <select id="productSupplier">
+                            <option value="">Seleccionar proveedor</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productPrice">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>Precio de Compra *</span>
+                        </label>
+                        <input type="number" id="productPrice" placeholder="0.00" min="0" step="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productSalePrice">
+                            <i class="fas fa-tag"></i>
+                            <span>Precio de Venta *</span>
+                        </label>
+                        <input type="number" id="productSalePrice" placeholder="0.00" min="0" step="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productStock">
+                            <i class="fas fa-boxes"></i>
+                            <span>Stock Inicial *</span>
+                        </label>
+                        <input type="number" id="productStock" placeholder="0" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productMinStock">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Stock Mínimo *</span>
+                        </label>
+                        <input type="number" id="productMinStock" placeholder="0" min="0" required>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="productDescription">
+                            <i class="fas fa-align-left"></i>
+                            <span>Descripción</span>
+                        </label>
+                        <textarea id="productDescription" placeholder="Descripción del producto..." rows="3"></textarea>
+                    </div>
+                </div>
+                
+                <div id="productFormError" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="productErrorText"></span>
+                </div>
+                
+                <div class="form-footer">
+                    <button type="button" class="action-button secondary" onclick="hideForm('product-form')">
+                        <i class="fas fa-times"></i>
+                        <span>Cancelar</span>
+                    </button>
+                    <button type="submit" class="action-button">
+                        <i class="fas fa-check"></i>
+                        <span>Guardar Producto</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
